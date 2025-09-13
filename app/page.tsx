@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Phone, MapPin, Clock, Facebook, Instagram } from "lucide-react"
-import Link from "next/link"
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Phone, MapPin, Clock, Facebook, Instagram } from 'lucide-react'
+import Link from 'next/link'
 
 export default function ThaiParadisePage() {
   return (
@@ -11,18 +11,33 @@ export default function ThaiParadisePage() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         <div className="absolute inset-0">
-          <img
-            src="/san-clemente-beach-sunset-pier-california-coastal.jpg"
-            alt="San Clemente Beach"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/60"></div>
+          {/* Gradient background: black to green (#1b7634) */}
+          <div
+            className="w-full h-full"
+            style={{
+              width: '100%',
+              height: '100%',
+              background: 'linear-gradient(135deg, black 0%, #1b7634 100%)',
+              position: 'absolute',
+              inset: 0
+            }}
+          >
+            {/* Overlay for dark effect */}
+            <div
+              className="absolute inset-0 bg-black/60"
+              style={{ zIndex: 2 }}
+            ></div>
+          </div>
         </div>
 
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           {/* Logo placeholder */}
-          <div className="mb-8">
-            <img src="/placeholder-wco76.png" alt="Thai Paradise Logo" className="mx-auto h-24 w-auto" />
+          <div className="">
+            <img
+              src="/thaiparadise_logo.png"
+              alt="Thai Paradise Logo"
+              className="mx-auto h-100 w-auto"
+            />
           </div>
 
           <h1 className="font-[family-name:var(--font-playfair)] text-5xl md:text-7xl font-bold text-white mb-6 text-balance">
@@ -30,17 +45,32 @@ export default function ThaiParadisePage() {
           </h1>
 
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed text-pretty">
-            For over 10 years, Thai Paradise has been providing Thai entrées to the San Clemente, CA area.
+            A Decade of Authentic Thai Cuisine in San Clemente Area
           </p>
 
           <div className="flex flex-wrap justify-center gap-6 mb-8 max-w-3xl mx-auto">
             {/* DoorDash Button */}
             <Button
               className="bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-8 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 min-w-[140px]"
-              onClick={() => window.open("#", "_blank")}
+              onClick={() =>
+                window.open(
+                  'https://www.doordash.com/store/thai-paradise-san-clemente-13446/357626/',
+                  '_blank'
+                )
+              }
             >
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.071 8.409a6.09 6.09 0 0 0-5.396-3.228H.584A.584.584 0 0 0 0 5.765v4.368c0 .323.262.584.584.584h16.5a2.925 2.925 0 0 1 2.925 2.925 2.925 2.925 0 0 1-2.925 2.925H9.178a.584.584 0 0 0-.584.584v4.368c0 .323.262.584.584.584h8.497a6.09 6.09 0 0 0 5.396-3.228 6.09 6.09 0 0 0 0-6.456z" />
+              <svg
+                role="img"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                id="Doordash--Streamline-Simple-Icons"
+              >
+                <title>DoorDash</title>
+                <path
+                  d="M23.071 8.409a6.09 6.09 0 0 0 -5.396 -3.228H0.584A0.589 0.589 0 0 0 0.17 6.184L3.894 9.93a1.752 1.752 0 0 0 1.242 0.516h12.049a1.554 1.554 0 1 1 0.031 3.108H8.91a0.589 0.589 0 0 0 -0.415 1.003l3.725 3.747a1.75 1.75 0 0 0 1.242 0.516h3.757c4.887 0 8.584 -5.225 5.852 -10.413"
+                  fill="#ffffff"
+                  stroke-width="1"
+                ></path>
               </svg>
               DoorDash
             </Button>
@@ -48,7 +78,12 @@ export default function ThaiParadisePage() {
             {/* Uber Eats Button */}
             <Button
               className="bg-black hover:bg-gray-800 text-white font-semibold py-4 px-8 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 min-w-[140px]"
-              onClick={() => window.open("#", "_blank")}
+              onClick={() =>
+                window.open(
+                  'https://www.ubereats.com/store/thai-paradise-san-clemente/CTYtt9pDXHKUrWML33HbBw',
+                  '_blank'
+                )
+              }
             >
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6s-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4z" />
@@ -60,9 +95,20 @@ export default function ThaiParadisePage() {
             {/* Fox Delivery Button */}
             <Button
               className="bg-orange-600 hover:bg-orange-700 text-white font-semibold py-4 px-8 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 min-w-[140px]"
-              onClick={() => window.open("#", "_blank")}
+              onClick={() =>
+                window.open(
+                  'https://fromtherestaurant.com/thai-paradise-restaurant/locations/',
+                  '_blank'
+                )
+              }
             >
-              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                className="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14,2 14,8 20,8" />
                 <line x1="16" y1="13" x2="8" y2="13" />
@@ -93,18 +139,21 @@ export default function ThaiParadisePage() {
                 Authentic Thai Cuisine
               </h2>
               <p className="text-lg text-card-foreground/80 leading-relaxed mb-8">
-                Welcome to Thai Paradise, where authentic flavors meet warm hospitality. For over a decade, we've been
-                proud to serve the San Clemente community with traditional Thai dishes prepared with the finest
-                ingredients and time-honored recipes passed down through generations.
+                Welcome to Thai Paradise, where authentic flavors meet warm
+                hospitality. For over a decade, we've been proud to serve the
+                San Clemente community with traditional Thai dishes prepared
+                with the finest ingredients and time-honored recipes passed down
+                through generations.
               </p>
               <p className="text-lg text-card-foreground/80 leading-relaxed mb-8">
-                Our commitment to authenticity and quality has made us a beloved destination for those seeking genuine
-                Thai cuisine in a welcoming atmosphere.
+                Our commitment to authenticity and quality has made us a beloved
+                destination for those seeking genuine Thai cuisine in a
+                welcoming atmosphere.
               </p>
             </div>
             <div className="relative">
               <img
-                src="/placeholder-dfuu5.png"
+                src="/thaiparadise-location.png"
                 alt="Thai Paradise Restaurant Interior"
                 className="rounded-lg shadow-xl w-full h-auto"
               />
@@ -128,12 +177,20 @@ export default function ThaiParadisePage() {
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-card-foreground mb-4">
                   Location
                 </h3>
-                <p className="text-card-foreground/80 leading-relaxed">
-                  3551 Camino Mira Costa
-                  <br />
-                  Suite B<br />
+                <p className="text-card-foreground/80 leading-relaxed mb-4">
+                  3551 Camino Mira Costa, Suite B<br />
                   San Clemente, CA 92672
                 </p>
+                <Button
+                  variant="outline"
+                  className="border-accent text-accent hover:bg-accent hover:text-accent-foreground bg-transparent"
+                  onClick={() =>
+                    (window.location.href =
+                      'https://maps.app.goo.gl/M8cYjBqgd9fm9dXW6')
+                  }
+                >
+                  Get Directions
+                </Button>
               </CardContent>
             </Card>
 
@@ -148,7 +205,7 @@ export default function ThaiParadisePage() {
                 <Button
                   variant="outline"
                   className="border-accent text-accent hover:bg-accent hover:text-accent-foreground bg-transparent"
-                  onClick={() => (window.location.href = "tel:949-489-9914")}
+                  onClick={() => (window.location.href = 'tel:949-489-9914')}
                 >
                   Call Now
                 </Button>
@@ -163,10 +220,11 @@ export default function ThaiParadisePage() {
                   Hours
                 </h3>
                 <div className="text-card-foreground/80 space-y-2">
-                  <p>Mon–Thurs: 11 am – 9 pm</p>
-                  <p>Friday: 11 am – 9:30 pm</p>
-                  <p>Saturday: 5 pm – 10 pm</p>
-                  <p className="text-sm text-card-foreground/60 mt-4">Closed Sundays</p>
+                  <p>Monday-Friday: 11 am - 9 pm</p>
+                  <p>Saturday: 5 pm - 9 pm</p>
+                  <p className="text-sm text-card-foreground/60 mt-4">
+                    Closed Sundays
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -184,7 +242,7 @@ export default function ThaiParadisePage() {
                 Thai Paradise
               </h3>
               <p className="text-foreground/80 leading-relaxed">
-                Authentic Thai cuisine serving San Clemente for over 10 years.
+                A Decade of Authentic Thai Cuisine in San Clemente Area
               </p>
             </div>
 
@@ -199,14 +257,14 @@ export default function ThaiParadisePage() {
             </div>
 
             {/* Social Media */}
-            <div>
+            {/* <div>
               <h4 className="font-semibold text-foreground mb-4">Follow Us</h4>
               <div className="flex justify-center md:justify-start space-x-4">
                 <Button
                   variant="ghost"
                   size="icon"
                   className="text-foreground hover:text-accent hover:bg-foreground/10"
-                  onClick={() => window.open("#", "_blank")}
+                  onClick={() => window.open('#', '_blank')}
                 >
                   <Facebook className="h-5 w-5" />
                   <span className="sr-only">Facebook</span>
@@ -215,17 +273,19 @@ export default function ThaiParadisePage() {
                   variant="ghost"
                   size="icon"
                   className="text-foreground hover:text-accent hover:bg-foreground/10"
-                  onClick={() => window.open("#", "_blank")}
+                  onClick={() => window.open('#', '_blank')}
                 >
                   <Instagram className="h-5 w-5" />
                   <span className="sr-only">Instagram</span>
                 </Button>
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div className="border-t border-foreground/20 mt-12 pt-8 text-center">
-            <p className="text-foreground/60">© 2024 Thai Paradise. All rights reserved.</p>
+            <p className="text-foreground/60">
+              © 2024 Thai Paradise. All rights reserved.
+            </p>
           </div>
         </div>
       </footer>
